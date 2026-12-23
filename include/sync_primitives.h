@@ -18,7 +18,7 @@ class JoinDispatcher;
 // In case of concurrent calls, only one will return true
 static inline bool atomic_inc_and_cmp(std::atomic<uint32_t>& atomic, uint32_t compare) {
     auto old = atomic.load(std::memory_order_relaxed);
-    while (!atomic.compare_exchange_weak(old, old + 1, std::memory_order_release, std::memory_order_relaxed));
+    while (!atomic.compare_exchange_weak(old, old + 1, std::memory_order_acq_rel, std::memory_order_relaxed));
     assert(old < compare);
     return old + 1 == compare;
 }
